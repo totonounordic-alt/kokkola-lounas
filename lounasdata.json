@@ -1,5 +1,5 @@
 {
-  "updated": "30.11.2026 klo 17.41",
+  "updated": "30.11.2026 klo 21.42",
   "week": "2026-W49",
   "restaurants": [
     {
@@ -1335,9 +1335,47 @@
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Lounasbuffet",
             "diets": [],
-            "price": null
+            "price": null,
+            "parts": [
+              {
+                "title": "Naudanliha pata",
+                "diets": []
+              },
+              {
+                "title": "Kana sisäfileet Bernais kastikkeessa",
+                "diets": []
+              },
+              {
+                "title": "Norm&Pannu pizzat",
+                "diets": []
+              },
+              {
+                "title": "Voilla keitetty riisi",
+                "diets": []
+              },
+              {
+                "title": "Maalaisrankalaiset",
+                "diets": []
+              },
+              {
+                "title": "Salaatti pöytä",
+                "diets": []
+              },
+              {
+                "title": "0.33Limsa",
+                "diets": []
+              },
+              {
+                "title": "Porkkana&Suklaa kakku",
+                "diets": []
+              },
+              {
+                "title": "Kahvi/Tee",
+                "diets": []
+              }
+            ]
           }
         ],
         "2": [
