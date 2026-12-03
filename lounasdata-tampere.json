@@ -1,5 +1,5 @@
 {
-  "updated": "02.12.2026 klo 09.04",
+  "updated": "03.12.2026 klo 05.57",
   "week": "2026-W49",
   "restaurants": [
     {
@@ -2314,9 +2314,46 @@
         ],
         "3": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Lounasbuffet",
             "diets": [],
-            "price": null
+            "price": "13,90 €",
+            "parts": [
+              {
+                "title": "Hernekeitto",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Tofua ja kasviksia teriyaki-kastikkeessa, G.",
+                "diets": []
+              },
+              {
+                "title": "Muikkuja, tillijogurttikastiketta ja perunamuusia",
+                "diets": [
+                  "L"
+                ]
+              },
+              {
+                "title": "Crispy Chicken, currymajoneesia ja riisiä",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Lämmin kasvislisäke",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Pannukakku, kermavaahtoa ja mansikkahilloa",
+                "diets": []
+              }
+            ]
           }
         ],
         "4": [
@@ -2970,7 +3007,8 @@
             "title": "Roots",
             "diets": [
               "G",
-              "M"
+              "M",
+              "Veg"
             ],
             "price": null,
             "parts": [
@@ -2984,10 +3022,11 @@
                 ]
               },
               {
-                "title": "Paprikamajoneesia",
+                "title": "Aiolia",
                 "diets": [
                   "G",
-                  "M"
+                  "M",
+                  "Veg"
                 ]
               },
               {
