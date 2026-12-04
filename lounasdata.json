@@ -1,5 +1,5 @@
 {
-  "updated": "04.12.2026 klo 07.20",
+  "updated": "04.12.2026 klo 17.20",
   "week": "2026-W49",
   "restaurants": [
     {
@@ -1103,6 +1103,7 @@
           {
             "title": "Buffasta",
             "diets": [
+              "G",
               "L"
             ],
             "price": "13,60 €",
@@ -1117,15 +1118,7 @@
                 ]
               },
               {
-                "title": "Possunleike keittiön tapaan",
-                "diets": [
-                  "PG",
-                  "L",
-                  "M"
-                ]
-              },
-              {
-                "title": "Pekoni-sipulikastiketta",
+                "title": "Possun grillipihvi sinappikastikkeessa",
                 "diets": [
                   "G",
                   "L"
