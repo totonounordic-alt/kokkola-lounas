@@ -1,5 +1,5 @@
 {
-  "updated": "07.12.2026 klo 17.39",
+  "updated": "07.12.2026 klo 22.11",
   "week": "2026-W50",
   "restaurants": [
     {
@@ -1315,9 +1315,47 @@
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Lounasbuffet",
             "diets": [],
-            "price": null
+            "price": "13,00 €",
+            "parts": [
+              {
+                "title": "Lihapullat pippurikastikkeessa naudanliha",
+                "diets": []
+              },
+              {
+                "title": "Juustoinen ja tomaatti kastikkeella pasta",
+                "diets": []
+              },
+              {
+                "title": "Norm&Pannu pizzat",
+                "diets": []
+              },
+              {
+                "title": "Maalaisranskalaiset",
+                "diets": []
+              },
+              {
+                "title": "Voilla keitetty riisi",
+                "diets": []
+              },
+              {
+                "title": "Salaatti pöytä",
+                "diets": []
+              },
+              {
+                "title": "0.33Limsa",
+                "diets": []
+              },
+              {
+                "title": "Erikois suklaa kakku",
+                "diets": []
+              },
+              {
+                "title": "Kahvi/Tee",
+                "diets": []
+              }
+            ]
           }
         ],
         "2": [
