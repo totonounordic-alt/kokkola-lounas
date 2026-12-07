@@ -1,5 +1,5 @@
 {
-  "updated": "07.12.2026 klo 23.02",
+  "updated": "08.12.2026 klo 01.02",
   "week": "2026-W50",
   "restaurants": [
     {
@@ -2389,9 +2389,54 @@
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null
+            "title": "Lounasbuffet",
+            "diets": [
+              "G"
+            ],
+            "price": "13,90 €",
+            "parts": [
+              {
+                "title": "Kermainen lohikeitto",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Feta-kasvispihvit ja tzatzikia",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Lihamureketta ja paahdettua sipulia, paahdettuja perunoita",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Broileria ja kasviksia teriyakikastikkeessa, riisiä",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Lämmin kasvislisäke",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Mustikkakiisseli ja kermavaahtoa",
+                "diets": [
+                  "G"
+                ]
+              }
+            ]
           }
         ],
         "2": [
