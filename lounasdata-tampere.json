@@ -1,5 +1,5 @@
 {
-  "updated": "08.12.2026 klo 23.27",
+  "updated": "09.12.2026 klo 20.00",
   "week": "2026-W50",
   "restaurants": [
     {
@@ -2435,9 +2435,48 @@
         ],
         "2": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Lounasbuffet",
             "diets": [],
-            "price": null
+            "price": "13,90 €",
+            "parts": [
+              {
+                "title": "Pinaattikeitto ja kananmuna",
+                "diets": []
+              },
+              {
+                "title": "Porkkanaohukaiset",
+                "diets": [
+                  "L"
+                ]
+              },
+              {
+                "title": "Mausteista kebabbia ja riisiä",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Kaalikääryleitä, kermakastiketta ja perunamuusi",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Lämmin kasvislisäke",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Valkosuklaamousse",
+                "diets": [
+                  "G",
+                  "VL"
+                ]
+              }
+            ]
           }
         ],
         "3": [
