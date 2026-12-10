@@ -1,5 +1,5 @@
 {
-  "updated": "10.12.2026 klo 02.13",
+  "updated": "10.12.2026 klo 21.51",
   "week": "2026-W50",
   "restaurants": [
     {
@@ -916,6 +916,7 @@
           {
             "title": "Buffasta",
             "diets": [
+              "G",
               "L"
             ],
             "price": "13,60 €",
@@ -930,7 +931,7 @@
               {
                 "title": "Meidän keittiön savujuusto-pekonilihamureketta",
                 "diets": [
-                  "PG",
+                  "G",
                   "L"
                 ]
               },
