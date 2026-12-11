@@ -1,5 +1,5 @@
 {
-  "updated": "11.12.2026 klo 04.45",
+  "updated": "11.12.2026 klo 23.02",
   "week": "2026-W50",
   "restaurants": [
     {
@@ -1286,7 +1286,7 @@
                 ]
               },
               {
-                "title": "Smashpihvi ja juusto",
+                "title": "Turkey Hot dog",
                 "diets": [
                   "L"
                 ]
@@ -1322,9 +1322,6 @@
         "label": "viatribunali.fi",
         "url": "https://viatribunali.fi/lounasmenu/"
       },
-      "info": [
-        "Gluteeniton pizzataikina +4 € (keittiö ei ole gluteeniton ympäristö)."
-      ],
       "menus": {
         "0": [
           {
@@ -2298,14 +2295,15 @@
           },
           {
             "title": "Dessert",
-            "diets": [
-              "G",
-              "L"
-            ],
+            "diets": [],
             "price": null,
             "parts": [
               {
-                "title": "Suolakinuskimoussea",
+                "title": "Pappilan hätävara",
+                "diets": []
+              },
+              {
+                "title": "Pistaasipannacotta",
                 "diets": [
                   "G",
                   "L"

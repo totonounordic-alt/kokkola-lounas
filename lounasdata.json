@@ -1,5 +1,5 @@
 {
-  "updated": "11.12.2026 klo 04.45",
+  "updated": "11.12.2026 klo 23.02",
   "week": "2026-W50",
   "restaurants": [
     {
@@ -1041,6 +1041,31 @@
                 ]
               },
               {
+                "title": "Paprika-sipulilisäkettä",
+                "diets": [
+                  "G",
+                  "L",
+                  "M",
+                  "Veg"
+                ]
+              },
+              {
+                "title": "Tomaatti-korianterisalsaa",
+                "diets": [
+                  "G",
+                  "L",
+                  "M",
+                  "Veg"
+                ]
+              },
+              {
+                "title": "Ranskankermaa",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
                 "title": "Ranskalaisia perunoita",
                 "diets": [
                   "G",
@@ -1070,6 +1095,31 @@
                 "diets": [
                   "L",
                   "M"
+                ]
+              },
+              {
+                "title": "Paprika-sipulilisäkettä",
+                "diets": [
+                  "G",
+                  "L",
+                  "M",
+                  "Veg"
+                ]
+              },
+              {
+                "title": "Tomaatti-korianterisalsaa",
+                "diets": [
+                  "G",
+                  "L",
+                  "M",
+                  "Veg"
+                ]
+              },
+              {
+                "title": "Ranskankermaa",
+                "diets": [
+                  "G",
+                  "L"
                 ]
               },
               {
