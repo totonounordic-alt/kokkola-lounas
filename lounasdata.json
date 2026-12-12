@@ -1,5 +1,5 @@
 {
-  "updated": "12.12.2026 klo 02.51",
+  "updated": "12.12.2026 klo 04.37",
   "week": "2026-W50",
   "restaurants": [
     {
@@ -1197,22 +1197,25 @@
         "url": "https://panchovilla.fi/ravintolat/kokkola/"
       },
       "staticNote": [
-        "Panchon burgerit (gluteeniton pyydettäessä) Norm. 14€ / Tupla 17,50€",
-        "Lounassalaatti – kana / halloumi / lohi (+2,50€) 14,50 €",
-        "Lounaspihvi – Paneroitu kana / paneroitu porsaan pihvi 14,50 €"
+        "Lounasburgerit (gluteeniton ja laktoositon pyydettäessä) norm. 13€ / Tupla 17€",
+        "Panchon poke (L,G) 14,50 €",
+        "Lounaspihvi – Broilerin rintafilee / Porsaan lehtipihvi 14,50 €",
+        "Lounasburgerit (gluteeniton ja laktoositon pyydettäessä) norm. 13€ / Tupla 17€",
+        "Lounasburgerit (gluteeniton ja laktoositon pyydettäessä) norm. 13€ / Tupla 17€",
+        "Lounasburgerit (gluteeniton ja laktoositon pyydettäessä) norm. 13€ / Tupla 17€",
+        "Lounasburgerit (gluteeniton ja laktoositon pyydettäessä) norm. 13€ / Tupla 17€"
       ],
       "menus": {
         "0": [
           {
-            "title": "Meksikolounas: Crispy chicken Calzone",
+            "title": "Meksikolounas: Tortillatasku ylikypsällä porsaankyljellä",
             "diets": [
-              "PG",
               "L"
             ],
             "price": "13,00 €"
           },
           {
-            "title": "Viikon Special Burger: Ananas kuuluu burgeriin paneroidulla kanalla",
+            "title": "Viikon Special Burger: Soul Healer paneroidulla kanalla",
             "diets": [
               "L"
             ],
@@ -1221,12 +1224,15 @@
         ],
         "1": [
           {
-            "title": "Meksikolounas: Chili con Carne Pocket",
-            "diets": [],
+            "title": "Meksikolounas: Aurajuusto-pekoni Quesadilla",
+            "diets": [
+              "PG",
+              "L"
+            ],
             "price": "13,00 €"
           },
           {
-            "title": "Viikon Special Burger: Ananas kuuluu burgeriin paneroidulla kanalla",
+            "title": "Viikon Special Burger: Soul Healer paneroidulla kanalla",
             "diets": [
               "L"
             ],
@@ -1235,14 +1241,15 @@
         ],
         "2": [
           {
-            "title": "Meksikolounas: Bocadillo porsaankyljellä",
+            "title": "Meksikolounas: Bocadillo paneroidulla kanalla",
             "diets": [
-              "PG"
+              "PG",
+              "L"
             ],
             "price": "13,00 €"
           },
           {
-            "title": "Viikon Special Burger: Ananas kuuluu burgeriin paneroidulla kanalla",
+            "title": "Viikon Special Burger: Soul Healer paneroidulla kanalla",
             "diets": [
               "L"
             ],
@@ -1251,7 +1258,7 @@
         ],
         "3": [
           {
-            "title": "Meksikolounas: Halloumi Burrito",
+            "title": "Meksikolounas: Chili con Carne Burrito",
             "diets": [
               "PG",
               "L"
@@ -1259,7 +1266,7 @@
             "price": "13,00 €"
           },
           {
-            "title": "Viikon Special Burger: Ananas kuuluu burgeriin paneroidulla kanalla",
+            "title": "Viikon Special Burger: Soul Healer paneroidulla kanalla",
             "diets": [
               "L"
             ],
@@ -1268,15 +1275,14 @@
         ],
         "4": [
           {
-            "title": "Meksikolounas: Loaded Fries Chili con Carne",
+            "title": "Meksikolounas: Loaded Fries paneroidulla kanalla",
             "diets": [
-              "PG",
               "L"
             ],
             "price": "13,00 €"
           },
           {
-            "title": "Viikon Special Burger: Ananas kuuluu burgeriin paneroidulla kanalla",
+            "title": "Viikon Special Burger: Soul Healer paneroidulla kanalla",
             "diets": [
               "L"
             ],
