@@ -4,10 +4,17 @@ Ohje Clauden ajastetulle tehtävälle "Lounassivut – aamutarkistus", joka ajet
 Suomen aikaa. Ajastetun tehtävän oma ohje vain viittaa tähän tiedostoon, joten tarkistusta
 muutetaan muokkaamalla tätä tiedostoa. Raportti kirjoitetaan suomeksi.
 
-Sivut:
-- Kokkola: https://rantakadunlounas.aihio.fyi (`lounasdata.json`, 7 ravintolaa)
-- Tampere, Ratina: https://ratinanlounas.aihio.fyi (`lounasdata-tampere.json`, 13 ravintolaa)
-- Tampere, Pinninkatu: https://pinninkatu.aihio.fyi (repo `ruokis`, `data/pinninkatu.json`, 23 ravintolaa)
+Sivut (siirtymävaihe: kaikki toimipisteet ovat nyt myös `ruokis`-repossa):
+- Kokkola: https://rantakadunlounas.aihio.fyi (vanha repo, `lounasdata.json`) ja uusi
+  `ruokis`-pohja `data/kokkola.json`, 7 ravintolaa
+- Tampere, Ratina: https://ratinanlounas.aihio.fyi (vanha repo, `lounasdata-tampere.json`) ja
+  `ruokis`: `data/ratina.json`, 13 ravintolaa
+- Tampere, Pinninkatu: https://pinninkatu.aihio.fyi (`ruokis`: `data/pinninkatu.json`, 23 ravintolaa)
+- Vaasa: `ruokis`: `data/vaasa.json`, 14 ravintolaa
+Uudessa pohjassa Kokkola, Ratina ja Vaasa ovat polkuina osoitteessa ruokis.aihio.fyi
+(/kokkola, /ratina, /vaasa). Ennen kuin ruokis.aihio.fyi on käytössä, samat polut toimivat
+osoitteessa pinninkatu.aihio.fyi. Kun vanhat aladomainit on siirretty uuteen Workeriin, ne
+ohjaavat (301) uusiin osoitteisiin.
 
 ## Sallitut toimet
 
@@ -100,11 +107,14 @@ d) **Julkaisu (live-sivut):** tarkista, että jokainen julkaistu osoite vastaa j
      Tarkista HTTP 200 ja `<title>` (Rantakadun / Ratinan lounas) sekä datatiedostot
      `/lounasdata.json` ja `/lounasdata-tampere.json`: `updated` sama kuin repossa.
    - Uusi pohja (`ruokis`): käy läpi `sites.json`-tiedoston jokainen toimipiste, jolla on
-     `published: true`. Tarkista sen jokainen osoite `hosts`-listasta (`https://<host>/`) sekä
-     polku `https://<host>/<toimipiste>`. Jos `sites.json`-tiedostossa on yhteinen osoite
-     (`commonHost`), tarkista myös `https://<commonHost>/<toimipiste>`. Odotettu tulos:
-     HTTP 200, `<html … data-site="<toimipiste>">` ja oikea `<title>`. Tarkista myös
-     `https://<host>/<data>` (sites.json:n `data`-kenttä): `updated` sama kuin repossa.
+     `published: true`:
+     - omat osoitteet `hosts` (`https://<host>/`)
+     - verkoston osoite: `networks[<network>].hosts` → `https://<host>/<toimipiste>`; jos
+       osoite ei vielä vastaa (DNS puuttuu), tarkista `fallbackHosts`-osoite samalla polulla
+     - ruokis.aihio.fyi:n juuri näyttää valintasivun, ja `https://pinninkatu.aihio.fyi/` ei saa
+       linkittää muihin toimipisteisiin (verkostot ovat erillään)
+     Odotettu tulos: HTTP 200, `<html … data-site="<toimipiste>">` ja oikea `<title>`.
+     Tarkista myös `https://<host>/<data>` (sites.json:n `data`-kenttä): `updated` sama kuin repossa.
    - Esimerkki:
      ```
      curl -sS -m 20 -o page.html -w '%{http_code}' https://pinninkatu.aihio.fyi/
@@ -128,7 +138,7 @@ f) **Epäonnistunut ravintola:** katso `update_menus.py` (Pinninkatu: `ruokis`-r
 ## 3. Palaute
 
 Sivut lähettävät palautteen palautepalveluun palaute.aihio.fyi projekteihin `lounas-kokkola`,
-`lounas-tampere` ja `lounas-pinninkatu`. Lue uusi palaute edellisen tarkistuksen jälkeen:
+`lounas-tampere`, `lounas-pinninkatu` ja `lounas-vaasa`. Lue uusi palaute edellisen tarkistuksen jälkeen:
 - maanantaina hours=48, jolloin mukana on viikonloppu lauantain tarkistuksesta lähtien
 - muina päivinä hours=24
 - jos eilen oli ohitettu pyhäpäivä, lisää 24 tuntia
@@ -138,7 +148,7 @@ automaattisesti. Siksi pyynnössä ei ole Authorization-otsaketta. Jos ympärist
 `AIHIO_PALAUTE_TOKEN` on asetettu, käytä sitä:
 
 ```
-URL="https://palaute.aihio.fyi/api/raportti?projects=lounas-kokkola,lounas-tampere,lounas-pinninkatu&hours=24"
+URL="https://palaute.aihio.fyi/api/raportti?projects=lounas-kokkola,lounas-tampere,lounas-pinninkatu,lounas-vaasa&hours=24"
 # Siistitään muuttujasta mahdollinen Bearer-sana ja välilyönnit
 T=$(printf '%s' "${AIHIO_PALAUTE_TOKEN:-}" | sed -E 's/^[[:space:]]*([Bb]earer[[:space:]]+)*//; s/[[:space:]]+$//')
 if [ -n "$T" ]; then curl -sS -m 20 -H "Authorization: Bearer $T" "$URL"; else curl -sS -m 20 "$URL"; fi
@@ -160,7 +170,9 @@ Kentässä `version` on sen datan aikaleima, jonka käyttäjä näki.
 
 - **Ensimmäinen rivi:** "✅ Kaikki kunnossa" tai "⚠️ Ongelmia löytyi" (lounasdata).
   Jos uutta palautetta on, lisää perään " · 💬 N uutta palautetta".
-- **Sivut:** osio jokaiselle: Kokkola, Tampere (Ratina) ja Tampere (Pinninkatu).
+- **Sivut:** osio jokaiselle: Kokkola, Tampere (Ratina), Tampere (Pinninkatu) ja Vaasa.
+  Siirtymävaiheessa Kokkolan ja Ratinan vanhan ja uuden repon datasta riittää yksi osio, ja
+  eroista mainitaan erikseen.
   - Sivun `updated`-aikaleima.
   - Rivi per ravintola: nimi, tila (OK / paikkamerkki / puuttuu / roskaa) ja tämän päivän
     ruokien määrä.
