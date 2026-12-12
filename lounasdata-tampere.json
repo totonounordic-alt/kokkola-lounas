@@ -1,5 +1,5 @@
 {
-  "updated": "12.12.2026 klo 01.54",
+  "updated": "12.12.2026 klo 02.51",
   "week": "2026-W50",
   "restaurants": [
     {
@@ -1322,6 +1322,9 @@
         "label": "viatribunali.fi",
         "url": "https://viatribunali.fi/lounasmenu/"
       },
+      "info": [
+        "Gluteeniton pizzataikina +4 € (keittiö ei ole gluteeniton ympäristö)."
+      ],
       "menus": {
         "0": [
           {
