@@ -4,11 +4,11 @@ Ohje Clauden ajastetulle tehtävälle "Lounassivut – aamutarkistus", joka ajet
 Suomen aikaa. Ajastetun tehtävän oma ohje vain viittaa tähän tiedostoon, joten tarkistusta
 muutetaan muokkaamalla tätä tiedostoa. Raportti kirjoitetaan suomeksi.
 
-Sivut (siirtymävaihe: kaikki toimipisteet ovat nyt myös `ruokis`-repossa):
-- Kokkola: https://rantakadunlounas.aihio.fyi (vanha repo, `lounasdata.json`) ja uusi
-  `ruokis`-pohja `data/kokkola.json`, 7 ravintolaa
-- Tampere, Ratina: https://ratinanlounas.aihio.fyi (vanha repo, `lounasdata-tampere.json`) ja
-  `ruokis`: `data/ratina.json`, 13 ravintolaa
+Sivut (kaikki data tulee nyt `ruokis`-reposta; vanha repo ei enää hae listoja):
+- Kokkola: `ruokis`: `data/kokkola.json`, 7 ravintolaa. Vanha osoite
+  https://rantakadunlounas.aihio.fyi näyttää saman sivun ja datan (silta, ks. 2 d).
+- Tampere, Ratina: `ruokis`: `data/ratina.json`, 13 ravintolaa. Vanha osoite
+  https://ratinanlounas.aihio.fyi näyttää saman sivun ja datan (silta).
 - Tampere, Pinninkatu: https://pinninkatu.aihio.fyi (`ruokis`: `data/pinninkatu.json`, 23 ravintolaa)
 - Vaasa: `ruokis`: `data/vaasa.json`, 14 ravintolaa
 Uudessa pohjassa Kokkola, Ratina ja Vaasa ovat polkuina osoitteessa ruokis.aihio.fyi
@@ -36,20 +36,25 @@ Laske pääsiäisestä riippuvat päivät kuluvalle vuodelle.
 Repo `totonounordic-alt/kokkola-lounas` on julkinen. Jos sitä ei ole valmiiksi kloonattu, kloonaa
 `git clone --depth 50 https://github.com/totonounordic-alt/kokkola-lounas`.
 
-Tiedostot:
-- `update_menus.py`: molempien kaupunkien hakuskripti
-- `lounasdata.json` ja `lounasdata-tampere.json`: data
-- `.github/workflows/update-menus.yml`: päivitysajot ma–pe klo 04:17, 06:43, 07:51 ja 09:23 UTC
+Vanhan repon `worker.js` on 12/2026 alkaen silta: se välittää vanhojen osoitteiden pyynnöt
+ruokis-Workerille. Vanhan repon päivitysajojen ajastus on poistettu, joten siihen ei enää tule
+botin commiteja, eikä se ole vika. `lounasdata*.json` repossa ovat vanhentuneita; vanhoissa
+osoitteissa `/lounasdata.json` ja `/lounasdata-tampere.json` palauttavat ruokisin datan.
 
-Pinninkatu on uudessa yhteisessä pohjassa, repossa `totonounordic-alt/ruokis` (julkinen).
+Kaikki toimipisteet ovat yhteisessä pohjassa, repossa `totonounordic-alt/ruokis` (julkinen).
 Kloonaa se samoin: `git clone --depth 50 https://github.com/totonounordic-alt/ruokis`.
 Siinä `scraper/update.py` hakee listat tiedostoihin `data/<toimipiste>.json`. Toimipisteet ovat
 `sites.json`-tiedostossa (vain `published: true` tarkistetaan). Päivitysajot ovat samoina
 aikoina, ja botin commitin viesti on sama.
 
 Jokainen onnistunut päivitysajo tekee commitin, jonka tekijä on `github-actions[bot]` ja viesti
-"Automaattinen lounaslistojen päivitys". Aikaleima `updated` muuttuu joka ajossa, joten
-onnistunut ajo tekee aina commitin. Muut botin commitit ("Päivitä Tampereen sivuversio") ovat
+"Automaattinen lounaslistojen päivitys". Datassa `checked` on viimeisimmän ajon aika (muuttuu joka
+ajossa, joten onnistunut ajo tekee aina commitin) ja `updated` se aika, jolloin listojen sisältö
+viimeksi muuttui (`contentHash`). Ajo tarkistaa datan ennen tallennusta (`tests/test_data.py`);
+jos tarkistus epäonnistuu, commitia ei tule ja Actions-ajo on punainen: raportoi epäonnistunut testi.
+Ajon lokin varoitukset "Veg/K poistettu", "Veg -> K" ja "kuvauksen merkinnät" ovat siivouksen
+tekemiä korjauksia (`scraper/clean.py`), eivät vikoja; mainitse ne vain, jos sama annos toistuu
+päivästä toiseen ja korjaus näyttää väärältä. Muut botin commitit ("Päivitä Tampereen sivuversio") ovat
 sivun uudelleenrakennuksia, eivät datapäivityksiä.
 
 ## 2. Lounasdata
@@ -104,8 +109,11 @@ d) **Julkaisu (live-sivut):** tarkista, että jokainen julkaistu osoite vastaa j
    sivun. Jos verkkoyhteys sivuille ei toimi tästä ympäristöstä (esim. proxy estää), kirjoita
    yksi rivi "Live-sivuja ei voitu tarkistaa" äläkä pidä sitä sivujen vikana.
    - Vanhat sivut: `https://rantakadunlounas.aihio.fyi/` ja `https://ratinanlounas.aihio.fyi/`.
-     Tarkista HTTP 200 ja `<title>` (Rantakadun / Ratinan lounas) sekä datatiedostot
-     `/lounasdata.json` ja `/lounasdata-tampere.json`: `updated` sama kuin repossa.
+     Tarkista HTTP 200, `data-site="kokkola"` / `data-site="ratina"` ja `<title>` (Rantakadun /
+     Ratinan lounas) sekä `/lounasdata.json` ja `/lounasdata-tampere.json`: `contentHash` sama kuin
+     ruokis-repon `data/kokkola.json` ja `data/ratina.json`. Kun domainit on siirretty
+     ruokis-Workerille, vanhat osoitteet vastaavat 301 → `https://ruokis.aihio.fyi/<toimipiste>`;
+     se on silloin oikea tulos.
    - Uusi pohja (`ruokis`): käy läpi `sites.json`-tiedoston jokainen toimipiste, jolla on
      `published: true`:
      - omat osoitteet `hosts` (`https://<host>/`)
@@ -114,7 +122,7 @@ d) **Julkaisu (live-sivut):** tarkista, että jokainen julkaistu osoite vastaa j
      - ruokis.aihio.fyi:n juuri näyttää valintasivun, ja `https://pinninkatu.aihio.fyi/` ei saa
        linkittää muihin toimipisteisiin (verkostot ovat erillään)
      Odotettu tulos: HTTP 200, `<html … data-site="<toimipiste>">` ja oikea `<title>`.
-     Tarkista myös `https://<host>/<data>` (sites.json:n `data`-kenttä): `updated` sama kuin repossa.
+     Tarkista myös `https://<host>/<data>` (sites.json:n `data`-kenttä): `contentHash` sama kuin repossa.
    - Esimerkki:
      ```
      curl -sS -m 20 -o page.html -w '%{http_code}' https://pinninkatu.aihio.fyi/
@@ -132,7 +140,7 @@ e) **Puuttuvan ajon käynnistys (ainoa sallittu muutos):**
    - Jos `gh` ei toimi (esim. 403), älä yritä muuta. Kirjoita raporttiin: "Päivitysajo puuttuu.
      Käynnistä se käsin GitHubin Actions-välilehdeltä (Päivitä lounaslistat → Run workflow)."
 
-f) **Epäonnistunut ravintola:** katso `update_menus.py` (Pinninkatu: `ruokis`-repon `scraper/`) ja ravintolan lähdesivu ja kerro
+f) **Epäonnistunut ravintola:** katso `ruokis`-repon `scraper/` (parsers.py, clean.py) ja ravintolan lähdesivu ja kerro
    todennäköinen syy (esim. lähdesivun rakenne muuttui). Älä korjaa.
 
 ## 3. Palaute
