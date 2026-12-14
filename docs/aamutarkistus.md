@@ -5,16 +5,12 @@ Suomen aikaa. Ajastetun tehtävän oma ohje vain viittaa tähän tiedostoon, jot
 muutetaan muokkaamalla tätä tiedostoa. Raportti kirjoitetaan suomeksi.
 
 Sivut (kaikki data tulee nyt `ruokis`-reposta; vanha repo ei enää hae listoja):
-- Kokkola: `ruokis`: `data/kokkola.json`, 7 ravintolaa. Vanha osoite
-  https://rantakadunlounas.aihio.fyi näyttää saman sivun ja datan (silta, ks. 2 d).
-- Tampere, Ratina: `ruokis`: `data/ratina.json`, 13 ravintolaa. Vanha osoite
-  https://ratinanlounas.aihio.fyi näyttää saman sivun ja datan (silta).
-- Tampere, Pinninkatu: https://pinninkatu.aihio.fyi (`ruokis`: `data/pinninkatu.json`, 23 ravintolaa)
-- Vaasa: `ruokis`: `data/vaasa.json`, 14 ravintolaa
-Uudessa pohjassa Kokkola, Ratina ja Vaasa ovat polkuina osoitteessa ruokis.aihio.fyi
-(/kokkola, /ratina, /vaasa). Ennen kuin ruokis.aihio.fyi on käytössä, samat polut toimivat
-osoitteessa pinninkatu.aihio.fyi. Kun vanhat aladomainit on siirretty uuteen Workeriin, ne
-ohjaavat (301) uusiin osoitteisiin.
+- Kokkola: https://ruokis.aihio.fyi/kokkola (`ruokis`: `data/kokkola.json`, 7 ravintolaa)
+- Tampere, Ratina: https://ruokis.aihio.fyi/ratina (`data/ratina.json`, 13 ravintolaa)
+- Vaasa: https://ruokis.aihio.fyi/vaasa (`data/vaasa.json`, 14 ravintolaa)
+- Tampere, Pinninkatu: https://pinninkatu.aihio.fyi (`data/pinninkatu.json`, 23 ravintolaa), erillinen
+Vanhat osoitteet rantakadunlounas.aihio.fyi ja ratinanlounas.aihio.fyi ohjaavat (301)
+osoitteisiin ruokis.aihio.fyi/kokkola ja /ratina (domainit siirretty ruokis-Workerille 14.12.2026).
 
 ## Sallitut toimet
 
@@ -36,10 +32,9 @@ Laske pääsiäisestä riippuvat päivät kuluvalle vuodelle.
 Repo `totonounordic-alt/kokkola-lounas` on julkinen. Jos sitä ei ole valmiiksi kloonattu, kloonaa
 `git clone --depth 50 https://github.com/totonounordic-alt/kokkola-lounas`.
 
-Vanhan repon `worker.js` on 12/2026 alkaen silta: se välittää vanhojen osoitteiden pyynnöt
-ruokis-Workerille. Vanhan repon päivitysajojen ajastus on poistettu, joten siihen ei enää tule
-botin commiteja, eikä se ole vika. `lounasdata*.json` repossa ovat vanhentuneita; vanhoissa
-osoitteissa `/lounasdata.json` ja `/lounasdata-tampere.json` palauttavat ruokisin datan.
+Vanha repo ei enää palvele mitään osoitetta eikä hae listoja; siihen ei tule botin commiteja,
+eikä se ole vika. Vanhoissa osoitteissa `/lounasdata.json` ja `/lounasdata-tampere.json`
+ohjataan (301) osoitteisiin ruokis.aihio.fyi/data/kokkola.json ja /data/ratina.json.
 
 Kaikki toimipisteet ovat yhteisessä pohjassa, repossa `totonounordic-alt/ruokis` (julkinen).
 Kloonaa se samoin: `git clone --depth 50 https://github.com/totonounordic-alt/ruokis`.
@@ -111,19 +106,17 @@ c) **Sisältö, kaikki sivut:**
 d) **Julkaisu (live-sivut):** tarkista, että jokainen julkaistu osoite vastaa ja näyttää oikean
    sivun. Jos verkkoyhteys sivuille ei toimi tästä ympäristöstä (esim. proxy estää), kirjoita
    yksi rivi "Live-sivuja ei voitu tarkistaa" äläkä pidä sitä sivujen vikana.
-   - Vanhat sivut: `https://rantakadunlounas.aihio.fyi/` ja `https://ratinanlounas.aihio.fyi/`.
-     Tarkista HTTP 200, `data-site="kokkola"` / `data-site="ratina"` ja `<title>` (Rantakadun /
-     Ratinan lounas) sekä `/lounasdata.json` ja `/lounasdata-tampere.json`: `contentHash` sama kuin
-     ruokis-repon `data/kokkola.json` ja `data/ratina.json`. Kun domainit on siirretty
-     ruokis-Workerille, vanhat osoitteet vastaavat 301 → `https://ruokis.aihio.fyi/<toimipiste>`;
-     se on silloin oikea tulos.
+   - Vanhat osoitteet: `https://rantakadunlounas.aihio.fyi/` → 301 `https://ruokis.aihio.fyi/kokkola`
+     ja `https://ratinanlounas.aihio.fyi/` → 301 `https://ruokis.aihio.fyi/ratina`
+     (`curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' <osoite>`). Muu tulos on vika.
    - Uusi pohja (`ruokis`): käy läpi `sites.json`-tiedoston jokainen toimipiste, jolla on
      `published: true`:
      - omat osoitteet `hosts` (`https://<host>/`)
-     - verkoston osoite: `networks[<network>].hosts` → `https://<host>/<toimipiste>`; jos
-       osoite ei vielä vastaa (DNS puuttuu), tarkista `fallbackHosts`-osoite samalla polulla
+     - verkoston osoite: `networks[<network>].hosts` → `https://<host>/<toimipiste>`
      - ruokis.aihio.fyi:n juuri näyttää valintasivun, ja `https://pinninkatu.aihio.fyi/` ei saa
-       linkittää muihin toimipisteisiin (verkostot ovat erillään)
+       linkittää muihin toimipisteisiin (verkostot ovat erillään). Erillisyys: 
+       `https://ruokis.aihio.fyi/data/pinninkatu.json` ja `https://pinninkatu.aihio.fyi/kokkola`
+       vastaavat 404.
      Odotettu tulos: HTTP 200, `<html … data-site="<toimipiste>">` ja oikea `<title>`.
      Tarkista myös `https://<host>/<data>` (sites.json:n `data`-kenttä): `contentHash` sama kuin repossa.
    - Esimerkki:
