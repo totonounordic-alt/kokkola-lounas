@@ -60,9 +60,12 @@ sivun uudelleenrakennuksia, eivät datapäivityksiä.
 ## 2. Lounasdata
 
 a) **Päivitysajot:** `git log --format='%ci | %an | %s' -20`.
-   - Ma–pe: tämän päivän ajosta 04:17 UTC pitää olla botin commit. GitHub viivästää ajastettuja
-     ajoja usein jopa tunnilla, joten ajo 06:43 UTC voi puuttua vielä tarkistuksen aikaan.
-     Älä pidä tätä vikana.
+   - Ma–pe: tämän päivän ajosta 04:17 UTC pitää olla botin commit. Ajot käynnistää ruokis-Workerin
+     ajastus (scheduler.js, `workflow_dispatch`), koska GitHubin oma ajastus myöhästyy tunteja.
+     `gh run list -R totonounordic-alt/ruokis -w update-menus.yml -L 6` näyttää tapahtuman:
+     `workflow_dispatch` = Workerin ajastus, `schedule` = GitHubin varajastus.
+   - Jos aamulla on vain myöhästyneitä `schedule`-ajoja eikä yhtään `workflow_dispatch`-ajoa,
+     Workerin ajastus ei toimi (todennäköisesti GITHUB_TOKEN puuttuu tai vanheni). Raportoi se.
    - Lauantaina ajoja ei odoteta. Tarkista silloin perjantain commitit.
    - Jos tämän päivän botin commit puuttuu, ajastettu ajo ei käynnistynyt tai epäonnistui.
      Jos `gh` toimii, katso syy komennolla `gh run list -L 10`.
