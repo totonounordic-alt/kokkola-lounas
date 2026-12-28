@@ -8,9 +8,11 @@ Sivut (kaikki data tulee nyt `ruokis`-reposta; vanha repo ei enää hae listoja)
 - Kokkola: https://ruokis.aihio.fyi/kokkola (`ruokis`: `data/kokkola.json`, 7 ravintolaa)
 - Tampere, Ratina: https://ruokis.aihio.fyi/ratina (`data/ratina.json`, 13 ravintolaa)
 - Vaasa: https://ruokis.aihio.fyi/vaasa (`data/vaasa.json`, 14 ravintolaa)
-- Tampere, Pinninkatu: https://pinninkatu.aihio.fyi (`data/pinninkatu.json`, 23 ravintolaa), erillinen
-Vanhat osoitteet rantakadunlounas.aihio.fyi ja ratinanlounas.aihio.fyi ohjaavat (301)
-osoitteisiin ruokis.aihio.fyi/kokkola ja /ratina (domainit siirretty ruokis-Workerille 14.12.2026).
+- Tampere, Tulli: https://ruokis.aihio.fyi/tulli (`data/tulli.json`, 23 ravintolaa; entinen Pinninkatu)
+Vanhat osoitteet ohjaavat (301): rantakadunlounas.aihio.fyi → ruokis.aihio.fyi/kokkola,
+ratinanlounas.aihio.fyi → /ratina (domainit siirretty ruokis-Workerille 14.12.2026) ja
+pinninkatu.aihio.fyi → /tulli (Pinninkatu nimettiin Tulliksi ja yhdistettiin ruokis-verkostoon 28.12.2026).
+Kaikki toimipisteet ovat samassa verkostossa; erillisyyttä ei enää tarkisteta.
 
 ## Sallitut toimet
 
@@ -93,7 +95,7 @@ c) **Sisältö, kaikki sivut:**
      - Bistro DinDín on kiinteä lounasmenu (sama joka päivä).
      - Burgers & Winen päivän burgerit päivittyvät joskus myöhässä. Vanhan viikon listaa ei
        näytetä, joten paikkamerkki voi olla normaali.
-   - Pinninkatu:
+   - Tulli (entinen Pinninkatu):
      - Tullintorin Pizza Hut, Zhuang Yuan Lou, Marco, Baba's Kitchen ja K-Market ovat kiinteitä
        tarjouksia (tullintori.fi). Marcolla ei ole lounasta maanantaisin.
      - Pancho Villa Tullintori julkaisee vain päivän listan; Brander näyttää perjantaisin jo
@@ -101,27 +103,31 @@ c) **Sisältö, kaikki sivut:**
      - Bistro DinDín on kiinteä lounasmenu.
      - Maltti Taproom on kiinteä buffet-kuvaus joka päivä (päivän ruokia ei julkaista).
      - Aloha Ramenilla, Zarillolla ja Schnitzelhausilla on lähes samat annokset koko viikon.
-     - Ravintolat on järjestetty etäisyyden mukaan (`distance` metreinä Pinninkadulta).
+     - Ravintolat on järjestetty etäisyyden mukaan (`distance` metreinä osoitteesta Pinninkatu 51).
 
 d) **Julkaisu (live-sivut):** tarkista, että jokainen julkaistu osoite vastaa ja näyttää oikean
    sivun. Jos verkkoyhteys sivuille ei toimi tästä ympäristöstä (esim. proxy estää), kirjoita
    yksi rivi "Live-sivuja ei voitu tarkistaa" äläkä pidä sitä sivujen vikana.
-   - Vanhat osoitteet: `https://rantakadunlounas.aihio.fyi/` → 301 `https://ruokis.aihio.fyi/kokkola`
-     ja `https://ratinanlounas.aihio.fyi/` → 301 `https://ruokis.aihio.fyi/ratina`
-     (`curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' <osoite>`). Muu tulos on vika.
+   - Vanhat osoitteet (`curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' <osoite>`), muu tulos on vika:
+     - `https://rantakadunlounas.aihio.fyi/` → 301 `https://ruokis.aihio.fyi/kokkola`
+     - `https://ratinanlounas.aihio.fyi/` → 301 `https://ruokis.aihio.fyi/ratina`
+     - Tulli-ohjaus:
+       - `https://pinninkatu.aihio.fyi/?paiva=pe` → 301 `https://ruokis.aihio.fyi/tulli?paiva=pe` (kysely säilyy)
+       - `https://pinninkatu.aihio.fyi/data/pinninkatu.json` → 301 `https://ruokis.aihio.fyi/data/tulli.json`
+       - `https://ruokis.aihio.fyi/pinninkatu` → 301 `https://ruokis.aihio.fyi/tulli`
+       - Huom: curl ilman `Accept: text/html` -otsaketta saa 301:n. Selaimen sivupyyntö saa kerran
+         siirtosivun (HTTP 200), joka vie tallennetut valinnat uuteen osoitteeseen. Se on normaali.
    - Uusi pohja (`ruokis`): käy läpi `sites.json`-tiedoston jokainen toimipiste, jolla on
      `published: true`:
      - omat osoitteet `hosts` (`https://<host>/`)
      - verkoston osoite: `networks[<network>].hosts` → `https://<host>/<toimipiste>`
-     - ruokis.aihio.fyi:n juuri näyttää valintasivun, ja `https://pinninkatu.aihio.fyi/` ei saa
-       linkittää muihin toimipisteisiin (verkostot ovat erillään). Erillisyys: 
-       `https://ruokis.aihio.fyi/data/pinninkatu.json` ja `https://pinninkatu.aihio.fyi/kokkola`
-       vastaavat 404.
+     - ruokis.aihio.fyi:n juuri näyttää valintasivun, jossa ovat kaikki neljä toimipistettä
+       (Kokkola, Ratina, Tulli, Vaasa).
      Odotettu tulos: HTTP 200, `<html … data-site="<toimipiste>">` ja oikea `<title>`.
      Tarkista myös `https://<host>/<data>` (sites.json:n `data`-kenttä): `contentHash` sama kuin repossa.
    - Esimerkki:
      ```
-     curl -sS -m 20 -o page.html -w '%{http_code}' https://pinninkatu.aihio.fyi/
+     curl -sS -m 20 -o page.html -w '%{http_code}' https://ruokis.aihio.fyi/tulli
      grep -o '<html[^>]*>' page.html; grep -o '<title>[^<]*' page.html
      ```
    - Jos osoite vastaa muulla kuin 200 tai näyttää väärän toimipisteen, raportoi se ongelmana
@@ -129,8 +135,7 @@ d) **Julkaisu (live-sivut):** tarkista, että jokainen julkaistu osoite vastaa j
 
 e) **Puuttuvan ajon käynnistys (ainoa sallittu muutos):**
    - Jos on ma–pe eikä tältä päivältä ole yhtään botin datacommitia, käynnistä päivitys kerran
-     komennolla `gh workflow run update-menus.yml --ref main` (Pinninkadulle lisäksi
-     `-R totonounordic-alt/ruokis`).
+     komennolla `gh workflow run update-menus.yml --ref main -R totonounordic-alt/ruokis`.
    - Odota noin 2 minuuttia ja tarkista `git pull` ja kohdat b ja c uudelleen.
    - Kerro raportissa, että ajo käynnistettiin ja onnistuiko se.
    - Jos `gh` ei toimi (esim. 403), älä yritä muuta. Kirjoita raporttiin: "Päivitysajo puuttuu.
@@ -142,7 +147,7 @@ f) **Epäonnistunut ravintola:** katso `ruokis`-repon `scraper/` (parsers.py, cl
 ## 3. Palaute
 
 Sivut lähettävät palautteen palautepalveluun palaute.aihio.fyi projekteihin `lounas-kokkola`,
-`lounas-tampere`, `lounas-pinninkatu` ja `lounas-vaasa`. Lue uusi palaute edellisen tarkistuksen jälkeen:
+`lounas-tampere`, `lounas-pinninkatu` (Tulli; projektin nimi säilyi) ja `lounas-vaasa`. Lue uusi palaute edellisen tarkistuksen jälkeen:
 - maanantaina hours=48, jolloin mukana on viikonloppu lauantain tarkistuksesta lähtien
 - muina päivinä hours=24
 - jos eilen oli ohitettu pyhäpäivä, lisää 24 tuntia
@@ -174,7 +179,7 @@ Kentässä `version` on sen datan aikaleima, jonka käyttäjä näki.
 
 - **Ensimmäinen rivi:** "✅ Kaikki kunnossa" tai "⚠️ Ongelmia löytyi" (lounasdata).
   Jos uutta palautetta on, lisää perään " · 💬 N uutta palautetta".
-- **Sivut:** osio jokaiselle: Kokkola, Tampere (Ratina), Tampere (Pinninkatu) ja Vaasa.
+- **Sivut:** osio jokaiselle: Kokkola, Tampere (Ratina), Tampere (Tulli) ja Vaasa.
   Siirtymävaiheessa Kokkolan ja Ratinan vanhan ja uuden repon datasta riittää yksi osio, ja
   eroista mainitaan erikseen.
   - Sivun `updated`-aikaleima.
